@@ -1,0 +1,29 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+
+proxies:
+  - name: 德国-VLESS-Reality
+    type: vless
+    server: 165.154.239.243
+    port: 443
+    uuid: 1d30acc0-c1bb-427f-a1b6-d3220dc5529f
+    network: tcp
+    udp: true
+    tls: true
+    flow: xtls-rprx-vision
+    servername: www.microsoft.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: si7r5h9VwlyKp9lmwDq71irqtLxtoMznD3ikZBcVD20
+      short-id: f5e6d7c8b9a01234
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - 德国-VLESS-Reality
+
+rules:
+  - MATCH,PROXY
